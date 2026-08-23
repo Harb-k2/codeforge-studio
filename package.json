@@ -1,0 +1,80 @@
+{
+  "name": "codeforge-studio",
+  "version": "0.4.0",
+  "description": "CodeForge Studio - cross-platform desktop code editor",
+  "homepage": "https://github.com/codeforge-studio/codeforge-studio",
+  "main": "dist-electron/main/index.js",
+  "author": {
+    "name": "CodeForge Studio",
+    "email": "maintainer@example.com"
+  },
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -k \"vite --host 127.0.0.1\" \"wait-on http://127.0.0.1:5173 && electron .\"",
+    "build": "tsc -p tsconfig.json && vite build && tsc -p tsconfig.electron.json",
+    "start": "electron .",
+    "dist": "npm run build && electron-builder",
+    "dist:linux": "npm run build && electron-builder --linux AppImage deb",
+    "dist:win": "npm run build && electron-builder --win nsis",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@monaco-editor/react": "^4.7.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
+    "lucide-react": "^0.468.0",
+    "monaco-editor": "^0.55.1",
+    "monaco-languageclient": "^10.7.0",
+    "node-pty": "^1.1.0",
+    "pyright": "^1.1.413",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "typescript-language-server": "^5.3.0",
+    "vscode-jsonrpc": "^9.0.1",
+    "vscode-ws-jsonrpc": "^3.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.2.0",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "concurrently": "^9.1.2",
+    "electron": "^43.4.1",
+    "electron-builder": "^26.0.12",
+    "typescript": "^5.8.3",
+    "vite": "^7.0.6",
+    "wait-on": "^8.0.3"
+  },
+  "build": {
+    "appId": "com.codeforge.studio",
+    "asarUnpack": [
+      "node_modules/typescript-language-server/**",
+      "node_modules/pyright/**",
+      "node_modules/node-pty/**"
+    ],
+    "productName": "CodeForge Studio",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Development",
+      "maintainer": "maintainer@example.com"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "artifactName": "${productName}-Setup-${version}.${ext}"
+    }
+  }
+}
