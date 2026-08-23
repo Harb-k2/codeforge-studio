@@ -199,3 +199,10 @@ button:disabled { opacity: .42; cursor: default; }
 .marketplace-install { padding: 5px 7px; color: #cbd5ff; background: #26366f; border: 1px solid #4056a4; border-radius: 4px; font-size: 9px; }
 .marketplace-install:disabled { color: #73809a; background: #1a253b; border-color: #2b3850; }
 .marketplace-state { padding: 24px 12px; color: #71809b; text-align: center; font-size: 10px; }
+
+.installed-extensions { margin: 0 10px 10px; padding: 8px; background: #101a2d; border: 1px solid #263657; border-radius: 5px; }
+.installed-heading { margin-bottom: 5px; color: #8e9ec0; font-size: 9px; }
+.installed-extension { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 0; border-top: 1px solid #1e2a43; color: #d9e1f3; font-size: 9px; }
+.installed-extension span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.installed-extension small { margin-right: 5px; color: #7787a8; direction: ltr; }
+.installed-extension button { padding: 3px 6px; color: #de9a9a; background: transparent; border: 1px solid #613d4b; border-radius: 3px; font-size: 8px; }
